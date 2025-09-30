@@ -1,0 +1,84 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# Eclipse
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# VS Code
+.vscode/
+
+# Mac OS
+.DS_Store
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Application specific
+/uploads/
+/logs/
+*.log
+application-*.properties
+!application.properties
+!application-test.properties
+app.jar
+build-log.txt
+*.bak
+*.backup
+*.tmp
+*.old
+*.orig
+temp/
+
+# Node.js
+node_modules/
+dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.env
+.env.test
+.env.local
+.env.production
+.cache
+.parcel-cache
+
+# Build scripts
+rebuild.bat
+run-build.bat
+start-app.bat
+start-dev.bat
+package-lock.json
+yarn.lock
+
+# Compiled Java class files
+*.class
+
+# Log files
+*.log
+
+# Virtual machine crash logs
+hs_err_pid*
+
+# Docker
+docker-compose.override.yml

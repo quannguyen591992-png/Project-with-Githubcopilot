@@ -1,0 +1,35 @@
+# Cấu hình cho profile JWT
+spring:
+  application:
+    name: cinema-booking-online
+  session:
+    store-type: none
+  jpa:
+    properties:
+      jakarta:
+        persistence:
+          sharedCache:
+            mode: UNSPECIFIED
+
+# Security Configuration cho JWT
+security:
+  jwt:
+    secret-key: ${JWT_SECRET_KEY:5367566B59703373367639792F423F4528482B4D6251655468576D5A71347437}
+    access-token-expiration: ${JWT_ACCESS_TOKEN_EXPIRATION:86400000} # 24 hours in milliseconds
+    refresh-token-expiration: ${JWT_REFRESH_TOKEN_EXPIRATION:604800000} # 7 days in milliseconds
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    com.ecinema: DEBUG
+    org.springframework.web: INFO
+    org.springframework.security: DEBUG
+    org.hibernate: INFO
+
+# Thông báo khi khởi động
+info:
+  security:
+    type: JWT Stateless
+    csrf: disabled
+    description: "Đang sử dụng cấu hình bảo mật JWT stateless (không CSRF). Phù hợp cho API và môi trường phát triển."

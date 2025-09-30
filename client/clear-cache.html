@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema Booking Online - Clear Cache Test</title>
+    <link rel="stylesheet" href="http://localhost:8080/assets/index-062074bd.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .instructions {
+            background-color: #f0f0f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1>Cinema Booking Online - Cache Clearing Utility</h1>
+    
+    <div class="instructions">
+        <h2>Follow these steps to fix the ERR_NAME_NOT_RESOLVED issue:</h2>
+        <ol>
+            <li>Click on the "Clear Browser Cache" button below to clear your browser cache</li>
+            <li>Click on the "Go to Login Page" button to navigate to the login page with fresh files</li>
+            <li>Try logging in with your credentials</li>
+        </ol>
+        <p><strong>Note:</strong> This will help ensure your browser is using the latest JavaScript files with the correct API URL.</p>
+    </div>
+    
+    <div class="buttons">
+        <button onclick="clearCache()">Clear Browser Cache</button>
+        <button onclick="goToLogin()">Go to Login Page</button>
+    </div>
+
+    <script>
+        function clearCache() {
+            // Force reload from server, not cache
+            window.location.reload(true);
+            alert('Browser cache cleared. Now click "Go to Login Page"');
+        }
+        
+        function goToLogin() {
+            // Open login page with a cache-busting parameter
+            window.location.href = 'http://localhost:8080/login?cache=' + new Date().getTime();
+        }
+    </script>
+</body>
+</html>

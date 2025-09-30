@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiểm tra API Cinema Booking</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        .card h2 {
+            margin-top: 0;
+            color: #333;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        pre {
+            background-color: #f5f5f5;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        .success {
+            color: green;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>Công cụ kiểm tra API Cinema Booking</h1>
+    
+    <div class="card">
+        <h2>Kiểm tra kết nối</h2>
+        <button onclick="checkHealth()">Kiểm tra kết nối</button>
+        <div id="health-result"></div>
+    </div>
+    
+    <div class="card">
+        <h2>Đăng nhập</h2>
+        <div>
+            <label for="login-email">Email:</label>
+            <input type="email" id="login-email" placeholder="Nhập email của bạn">
+        </div>
+        <div>
+            <label for="login-password">Mật khẩu:</label>
+            <input type="password" id="login-password" placeholder="Nhập mật khẩu của bạn">
+        </div>
+        <button onclick="login()">Đăng nhập</button>
+        <div id="login-result"></div>
+    </div>
+    
+    <div class="card">
+        <h2>Đăng ký</h2>
+        <div>
+            <label for="register-username">Tên người dùng:</label>
+            <input type="text" id="register-username" placeholder="Nhập tên người dùng">
+        </div>
+        <div>
+            <label for="register-email">Email:</label>
+            <input type="email" id="register-email" placeholder="Nhập email của bạn">
+        </div>
+        <div>
+            <label for="register-password">Mật khẩu:</label>
+            <input type="password" id="register-password" placeholder="Nhập mật khẩu của bạn">
+        </div>
+        <button onclick="register()">Đăng ký</button>
+        <div id="register-result"></div>
+    </div>
+    
+    <div class="card">
+        <h2>Gửi yêu cầu API tùy chỉnh</h2>
+        <div>
+            <label for="api-url">URL API:</label>
+            <input type="text" id="api-url" value="http://localhost:8080/api/movies" placeholder="Nhập URL API">
+        </div>
+        <div>
+            <label for="api-method">Phương thức:</label>
+            <select id="api-method">
+                <option value="GET">GET</option>
+                <option value="POST">POST</option>
+                <option value="PUT">PUT</option>
+                <option value="DELETE">DELETE</option>
+            </select>
+        </div>
+        <div>
+            <label for="api-body">Nội dung (JSON):</label>
+            <textarea id="api-body" rows="5" placeholder="Nhập dữ liệu JSON (nếu cần)"></textarea>
+        </div>
+        <button onclick="sendCustomRequest()">Gửi yêu cầu</button>
+        <div id="custom-result"></div>
+    </div>
+
+    <script>
+        // Kiểm tra kết nối
+        async function checkHealth() {
+            const resultDiv = document.getElementById('health-result');
+            resultDiv.innerHTML = 'Đang kiểm tra...';
+            
+            try {
+                const response = await fetch('http://localhost:8080/public/health');
+                
+                if (response.ok) {
+                    const data = await response.text();
+                    resultDiv.innerHTML = `<p class="success">Kết nối thành công: ${data}</p>`;
+                } else {
+                    resultDiv.innerHTML = `<p class="error">Lỗi: ${response.status} - ${response.statusText}</p>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<p class="error">Lỗi kết nối: ${error.message}</p>`;
+            }
+        }
+        
+        // Đăng nhập
+        async function login() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            const resultDiv = document.getElementById('login-result');
+            
+            if (!email || !password) {
+                resultDiv.innerHTML = '<p class="error">Vui lòng nhập đầy đủ email và mật khẩu</p>';
+                return;
+            }
+            
+            resultDiv.innerHTML = '<p>Đang đăng nhập...</p>';
+            
+            try {
+                const response = await fetch('http://localhost:8080/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ 
+                        username: email,
+                        password 
+                    }),
+                });
+                
+                console.log('Response status:', response.status);
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    resultDiv.innerHTML = `
+                        <p class="success">Đăng nhập thành công!</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                    localStorage.setItem('token', data.accessToken);
+                    localStorage.setItem('user', JSON.stringify(data));
+                } else {
+                    const errorData = await response.json();
+                    resultDiv.innerHTML = `<p class="error">Đăng nhập thất bại: ${errorData.message || 'Không rõ lỗi'}</p>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<p class="error">Lỗi: ${error.message}</p>`;
+                console.error('Login error:', error);
+            }
+        }
+        
+        // Đăng ký
+        async function register() {
+            const username = document.getElementById('register-username').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const resultDiv = document.getElementById('register-result');
+            
+            if (!username || !email || !password) {
+                resultDiv.innerHTML = '<p class="error">Vui lòng nhập đầy đủ thông tin</p>';
+                return;
+            }
+            
+            resultDiv.innerHTML = '<p>Đang đăng ký...</p>';
+            
+            try {
+                const response = await fetch('http://localhost:8080/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ 
+                        username,
+                        email,
+                        password 
+                    }),
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    resultDiv.innerHTML = `
+                        <p class="success">Đăng ký thành công!</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                } else {
+                    const errorData = await response.json();
+                    resultDiv.innerHTML = `<p class="error">Đăng ký thất bại: ${errorData.message || 'Không rõ lỗi'}</p>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<p class="error">Lỗi: ${error.message}</p>`;
+            }
+        }
+        
+        // Gửi yêu cầu tùy chỉnh
+        async function sendCustomRequest() {
+            const url = document.getElementById('api-url').value;
+            const method = document.getElementById('api-method').value;
+            const bodyText = document.getElementById('api-body').value;
+            const resultDiv = document.getElementById('custom-result');
+            
+            if (!url) {
+                resultDiv.innerHTML = '<p class="error">Vui lòng nhập URL</p>';
+                return;
+            }
+            
+            resultDiv.innerHTML = '<p>Đang gửi yêu cầu...</p>';
+            
+            const options = {
+                method: method,
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            };
+            
+            // Thêm body nếu không phải GET
+            if (method !== 'GET' && bodyText.trim()) {
+                try {
+                    options.body = bodyText;
+                } catch (e) {
+                    resultDiv.innerHTML = '<p class="error">Nội dung JSON không hợp lệ</p>';
+                    return;
+                }
+            }
+            
+            // Thêm token nếu có
+            const token = localStorage.getItem('token');
+            if (token) {
+                options.headers.Authorization = `Bearer ${token}`;
+            }
+            
+            try {
+                const response = await fetch(url, options);
+                
+                let responseText;
+                const contentType = response.headers.get('content-type');
+                if (contentType && contentType.includes('application/json')) {
+                    responseText = JSON.stringify(await response.json(), null, 2);
+                } else {
+                    responseText = await response.text();
+                }
+                
+                resultDiv.innerHTML = `
+                    <p class="${response.ok ? 'success' : 'error'}">
+                        Status: ${response.status} ${response.statusText}
+                    </p>
+                    <pre>${responseText}</pre>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `<p class="error">Lỗi: ${error.message}</p>`;
+            }
+        }
+    </script>
+</body>
+</html>

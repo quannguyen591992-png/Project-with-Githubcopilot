@@ -1,0 +1,19 @@
+/* Custom CSS for fixing dropdown z-index issues */
+/* Header styles */
+header.bg-red-700 {
+  position: relative;
+  z-index: 1000; /* Nâng z-index của header lên cao hơn */
+  overflow: visible; /* Đảm bảo dropdown không bị cắt */
+}
+
+/* Dropdown menu styles */
+.group .absolute {
+  z-index: 1100; /* Nâng cao hơn z-index của dropdown */
+  pointer-events: auto;
+}
+
+/* Hero banner styles */
+.relative.mb-8.rounded-lg.overflow-hidden {
+  position: relative;
+  z-index: 1; /* Giảm z-index của hero banner */
+}

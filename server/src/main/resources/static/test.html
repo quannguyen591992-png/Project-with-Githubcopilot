@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Kiểm Tra</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Trang Kiểm Tra Đơn Giản</h1>
+    
+    <div class="card">
+        <h2>Nếu bạn nhìn thấy trang này, server đang hoạt động bình thường!</h2>
+        <p>Sử dụng các liên kết bên dưới để kiểm tra:</p>
+        <ul>
+            <li><a href="/api-tester.html">Công cụ kiểm tra API</a></li>
+            <li><a href="/direct-login.html">Đăng nhập trực tiếp</a></li>
+            <li><a href="/">Trang chủ ứng dụng</a></li>
+        </ul>
+    </div>
+    
+    <div class="card">
+        <h2>Kiểm tra API Health</h2>
+        <button onclick="checkHealth()">Kiểm tra kết nối</button>
+        <div id="health-result"></div>
+    </div>
+
+    <script>
+        // Kiểm tra kết nối
+        async function checkHealth() {
+            const resultDiv = document.getElementById('health-result');
+            resultDiv.innerHTML = 'Đang kiểm tra...';
+            
+            try {
+                const response = await fetch('http://localhost:8080/public/health');
+                
+                if (response.ok) {
+                    const data = await response.text();
+                    resultDiv.innerHTML = `<p style="color: green;">Kết nối thành công: ${data}</p>`;
+                } else {
+                    resultDiv.innerHTML = `<p style="color: red;">Lỗi: ${response.status} - ${response.statusText}</p>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<p style="color: red;">Lỗi kết nối: ${error.message}</p>`;
+            }
+        }
+    </script>
+</body>
+</html>

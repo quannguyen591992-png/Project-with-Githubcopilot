@@ -1,0 +1,33 @@
+# Cấu hình cho profile Session
+spring:
+  application:
+    name: cinema-booking-online
+  session:
+    store-type: jdbc
+    jdbc:
+      initialize-schema: always
+    timeout: 3600
+  servlet:
+    session:
+      cookie:
+        secure: true
+        http-only: true
+        same-site: lax
+        max-age: 3600
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    com.ecinema: DEBUG
+    org.springframework.web: INFO
+    org.springframework.security: DEBUG
+    org.springframework.session: DEBUG
+    org.hibernate: INFO
+
+# Thông báo khi khởi động
+info:
+  security:
+    type: Session Cookie
+    csrf: enabled
+    description: "Đang sử dụng cấu hình bảo mật Session cookie với CSRF. Phù hợp cho ứng dụng web tích hợp."
