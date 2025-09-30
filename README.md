@@ -2,6 +2,12 @@
 
 This project is a web application for browsing and booking movie tickets online.
 
+## Repository Information
+- **GitHub Repository**: https://github.com/NguyenHaiQuan592/copilot-project-QuanNguyen.git
+- **Author**: NguyenHaiQuan592
+- **Project Type**: Full-stack Web Application
+- **Last Updated**: September 30, 2025
+
 ## Project Structure
 
 ```
